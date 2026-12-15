@@ -1,9 +1,14 @@
 use directories::BaseDirs;
 use serde::{Deserialize, Serialize};
-use std::{fs, io::Write, path::PathBuf, sync::Arc};
+use std::{
+    fs,
+    io::Write,
+    path::{Path, PathBuf},
+    sync::Arc,
+};
 use tauri::State;
 
-use crate::web_server::WebConfig;
+use crate::web_server::{WebConfig, normalize_editor_repos_dir};
 
 const IS_DEV: bool = tauri::is_dev();
 
@@ -277,6 +282,73 @@ pub fn save_clipboard_window_dimensions(
     let out = serde_json::to_string_pretty(&root).map_err(|e| e.to_string())?;
     fs::write(&config_path, out).map_err(|e| e.to_string())?;
     Ok(())
+}
+
+fn config_paths_for_identifier(app_identifier: &str) -> Result<(PathBuf, PathBuf), String> {
+    let base_dir = BaseDirs::new().ok_or("Failed to get base dir")?;
+    let config_path = base_dir
+        .config_dir()
+        .join(get_config_app_path(&app_identifier.to_string()));
+    let old_config_path = base_dir.config_dir().join(get_old_config_app_path());
+    Ok((config_path, old_config_path))
+}
+
+/// Reads config.json as a raw JSON value, keeping keys that `AppConfig` does not model.
+pub fn load_config_value_for_identifier(app_identifier: &str) -> Result<serde_json::Value, String> {
+    let (config_path, old_config_path) = config_paths_for_identifier(app_identifier)?;
+    let config_json = read_config_file(&config_path, &old_config_path)?;
+    parse_config_json_to_value(&config_json)
+}
+
+/// Checks that `value` is a config that `load_config` would accept, and that
+/// the web paths exist (mclocks reports those as errors at startup).
+fn validate_config_value(value: &serde_json::Value) -> Result<(), String> {
+    if !value.is_object() {
+        return Err("Config root must be a JSON object".to_string());
+    }
+    let config = serde_json::from_value::<AppConfig>(value.clone())
+        .map_err(|e| format!("JSON config: {}", e))?;
+    if let Some(web) = &config.web {
+        if !Path::new(&web.root).exists() {
+            return Err(format!("web.root not exists: {}", web.root));
+        }
+        if let Some(repos_dir) = web.editor.as_ref().and_then(|e| e.repos_dir.as_ref()) {
+            normalize_editor_repos_dir(repos_dir)?;
+        }
+    }
+    Ok(())
+}
+
+fn backup_path_for(config_path: &Path) -> PathBuf {
+    let mut name = config_path
+        .file_name()
+        .map(|n| n.to_os_string())
+        .unwrap_or_default();
+    name.push(".bak");
+    config_path.with_file_name(name)
+}
+
+/// Validates `value`, copies the current file to `<name>.bak`, then writes `value` as pretty JSON.
+/// Comments in a JSONC config are not kept; the backup holds the previous text.
+fn write_config_value(config_path: &Path, value: &serde_json::Value) -> Result<(), String> {
+    validate_config_value(value)?;
+    fs::create_dir_all(config_path.parent().ok_or("Invalid config path")?)
+        .map_err(|e| e.to_string())?;
+    if config_path.exists() {
+        fs::copy(config_path, backup_path_for(config_path))
+            .map_err(|e| format!("Failed to back up config: {}", e))?;
+    }
+    let mut out = serde_json::to_string_pretty(value).map_err(|e| e.to_string())?;
+    out.push('\n');
+    fs::write(config_path, out).map_err(|e| e.to_string())
+}
+
+pub fn save_config_value_for_identifier(
+    app_identifier: &str,
+    value: &serde_json::Value,
+) -> Result<(), String> {
+    let (config_path, _) = config_paths_for_identifier(app_identifier)?;
+    write_config_value(&config_path, value)
 }
 
 pub struct ContextConfig {
@@ -741,5 +813,106 @@ mod tests {
             InFontSize::Int(value) => assert_eq!(value, 22, "Size should be 22"),
             _ => panic!("Size should be Int variant"),
         }
+    }
+
+    #[test]
+    fn test_write_config_value_backs_up_and_keeps_unknown_keys() {
+        let temp_dir = TempDir::new().expect("Failed to create temp dir");
+        let config_path = temp_dir.path().join("config.json");
+        let original = "{\n  // my comment\n  \"font\": \"Arial\",\n}\n";
+        fs::write(&config_path, original).expect("Failed to write config file");
+
+        let value = serde_json::json!({
+            "font": "Consolas",
+            "todoStatuses": ["A", "B"],
+            "unknownKey": {"x": 1}
+        });
+        write_config_value(&config_path, &value).expect("Should write config");
+
+        let backup = fs::read_to_string(temp_dir.path().join("config.json.bak"))
+            .expect("Backup should exist");
+        assert_eq!(backup, original, "Backup should hold the previous text");
+
+        let written = fs::read_to_string(&config_path).expect("Config should exist");
+        let parsed = parse_config_json_to_value(&written).expect("Written config should parse");
+        assert_eq!(
+            parsed, value,
+            "Written config should round-trip, unknown keys included"
+        );
+        let keys: Vec<&String> = parsed.as_object().unwrap().keys().collect();
+        assert_eq!(
+            keys,
+            ["font", "todoStatuses", "unknownKey"],
+            "Key order should be kept"
+        );
+    }
+
+    #[test]
+    fn test_write_config_value_without_existing_file() {
+        let temp_dir = TempDir::new().expect("Failed to create temp dir");
+        let config_path = temp_dir.path().join("sub").join("config.json");
+
+        write_config_value(&config_path, &serde_json::json!({"size": 16}))
+            .expect("Should create config");
+
+        assert!(config_path.exists(), "Config should be created");
+        assert!(
+            !temp_dir.path().join("sub").join("config.json.bak").exists(),
+            "No backup when there was no previous file"
+        );
+    }
+
+    #[test]
+    fn test_write_config_value_rejects_invalid_config() {
+        let temp_dir = TempDir::new().expect("Failed to create temp dir");
+        let config_path = temp_dir.path().join("config.json");
+        fs::write(&config_path, "{}").expect("Failed to write config file");
+
+        assert!(
+            write_config_value(&config_path, &serde_json::json!([1, 2])).is_err(),
+            "Root must be an object"
+        );
+        assert!(
+            write_config_value(&config_path, &serde_json::json!({"clocks": "nope"})).is_err(),
+            "clocks must be an array"
+        );
+        assert_eq!(
+            fs::read_to_string(&config_path).unwrap(),
+            "{}",
+            "Invalid config must not touch the file"
+        );
+        assert!(
+            !temp_dir.path().join("config.json.bak").exists(),
+            "Invalid config must not create a backup"
+        );
+    }
+
+    #[test]
+    fn test_validate_config_value_checks_web_root() {
+        let temp_dir = TempDir::new().expect("Failed to create temp dir");
+        let root = temp_dir.path().to_string_lossy().to_string();
+        let missing = temp_dir
+            .path()
+            .join("missing")
+            .to_string_lossy()
+            .to_string();
+
+        assert!(validate_config_value(&serde_json::json!({"web": {"root": root}})).is_ok());
+        let err = validate_config_value(&serde_json::json!({"web": {"root": missing}}))
+            .expect_err("Missing web.root should be rejected");
+        assert!(
+            err.contains("web.root"),
+            "Error should name web.root: {}",
+            err
+        );
+        let err = validate_config_value(&serde_json::json!({
+            "web": {"root": root, "editor": {"reposDir": missing}}
+        }))
+        .expect_err("Missing web.editor.reposDir should be rejected");
+        assert!(
+            err.contains("reposDir"),
+            "Error should name reposDir: {}",
+            err
+        );
     }
 }

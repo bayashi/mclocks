@@ -55,7 +55,7 @@ macOS 向けには、インストール用の `.dmg` ファイルを入手でき
 
 <!-- * Linux: `/home/{USER}/.config/com.bayashi.mclocks/` -->
 
-`mclocks` を起動し、`Ctrl + o` を押すと `config.json` ファイルを編集できます。
+`mclocks` を起動し、`Ctrl + o` を押すと設定ウィンドウが開きます。フォームで設定を変えて `Save and restart` を押すと、`config.json` に書き込まれて反映されます。保存すると `config.json` はコメントなしで書き直され、直前のファイルは `config.json.bak` として残ります。ファイルを直接編集したいときは、ウィンドウの `Open config.json` を押してください。
 
 ブラウザ上の `config.json` 生成ツール: https://bayashi.github.io/mclocks/mclocks-config-generator/
 

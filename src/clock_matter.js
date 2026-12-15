@@ -1,10 +1,9 @@
 import { invoke } from '@tauri-apps/api/core';
 import { getCurrentWindow, LogicalSize } from '@tauri-apps/api/window';
-import { openPath } from '@tauri-apps/plugin-opener';
 
 import { cdate } from 'cdate';
 
-import { escapeHTML, pad, enqueueNotification, openMessageDialog } from './util.js';
+import { escapeHTML, pad, enqueueNotification } from './util.js';
 
 export function initClocks(clockCtx, cfg, clocks) {
   let clocksHtml = '';
@@ -146,11 +145,9 @@ export function switchFormat(clockCtx, cfg, clocks) {
   adjustWindowSize(clockCtx, clocks);
 }
 
-export async function openToEditConfigFile(clockCtx) {
+export async function openConfigEditor(clockCtx) {
   try {
-    await openMessageDialog("Please restart mclocks after editing the config.json");
-    const config_path = await invoke("get_config_path");
-    await openPath(config_path);
+    await invoke("config_editor_show");
   } catch (e) {
     clockCtx.mainElement().textContent = `Err: ${e}`;
     throw new Error(e, { cause: e });

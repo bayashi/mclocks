@@ -1,7 +1,7 @@
 import { openUrl } from '@tauri-apps/plugin-opener';
 import { invoke } from '@tauri-apps/api/core';
 
-import { adjustWindowSize, switchFormat, openToEditConfigFile, toggleEpochTime, addTimerClock } from './clock_matter.js';
+import { adjustWindowSize, switchFormat, openConfigEditor, toggleEpochTime, addTimerClock } from './clock_matter.js';
 import { writeClipboardText, isMacOS, isWindowsOS, openMessageDialog } from './util.js';
 import { conversionHandler } from './conversion.js';
 import {
@@ -68,7 +68,7 @@ async function withBaseKey(e, pressedKeys, clockCtx, cfg, clocks) {
 
   if (e.key === "o") {
     e.preventDefault();
-    openToEditConfigFile(clockCtx);
+    openConfigEditor(clockCtx);
     return;
   }
 

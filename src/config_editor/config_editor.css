@@ -1,0 +1,270 @@
+/* Config editor window (Ctrl+O). Theme ported from publish/mclocks-config-generator. */
+
+html.config-editor {
+	--cfg-bg: #0f1115;
+	--cfg-fg: #e8ebf2;
+	--cfg-muted: #aab2c5;
+	--cfg-border: #2a3144;
+	--cfg-accent: #6ea8fe;
+	--cfg-danger: #ff6b6b;
+	--cfg-ok: #44d19a;
+	--cfg-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans JP", "Hiragino Sans", "Yu Gothic", sans-serif;
+	--cfg-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+
+	/* Undo the clock window defaults from styles.css. */
+	-webkit-app-region: no-drag;
+	-webkit-user-select: text;
+	user-select: text;
+	height: 100%;
+	background: var(--cfg-bg);
+	color: var(--cfg-fg);
+	font: 13px var(--cfg-sans);
+}
+
+html.config-editor body {
+	height: 100%;
+	margin: 0;
+	line-height: 1.35;
+	background: linear-gradient(180deg, #0b0d12 0%, var(--cfg-bg) 40%, #0b0d12 100%);
+}
+
+html.config-editor #mclocks.cfg-root {
+	white-space: normal;
+	margin: 0;
+	height: 100%;
+}
+
+html.config-editor button,
+html.config-editor input,
+html.config-editor select {
+	font: inherit;
+}
+
+html.config-editor .cfg-shell {
+	display: flex;
+	flex-direction: column;
+	height: 100%;
+}
+
+html.config-editor .cfg-form {
+	flex: 1 1 auto;
+	min-height: 0;
+	overflow-y: auto;
+	padding: 14px;
+	display: flex;
+	flex-direction: column;
+	gap: 16px;
+}
+
+html.config-editor .cfg-form::-webkit-scrollbar {
+	display: block;
+	width: 10px;
+}
+
+html.config-editor .cfg-form::-webkit-scrollbar-thumb {
+	background: rgba(170, 178, 197, 0.25);
+	border-radius: 5px;
+}
+
+html.config-editor .cfg-footer {
+	flex: 0 0 auto;
+	display: flex;
+	flex-direction: column;
+	gap: 8px;
+	padding: 10px 14px 12px;
+	border-top: 1px solid var(--cfg-border);
+	background: rgba(15, 17, 21, 0.92);
+}
+
+html.config-editor .cfg-note {
+	color: var(--cfg-muted);
+	font-size: 11px;
+}
+
+html.config-editor .cfg-status {
+	min-height: 1.35em;
+	font-size: 12px;
+	white-space: pre-wrap;
+}
+
+html.config-editor .cfg-status.ok {
+	color: var(--cfg-ok);
+}
+
+html.config-editor .cfg-status.error {
+	color: var(--cfg-danger);
+}
+
+html.config-editor .cfg-actions {
+	display: flex;
+	gap: 8px;
+	align-items: center;
+	flex-wrap: wrap;
+}
+
+html.config-editor .cfg-spacer {
+	flex: 1;
+}
+
+html.config-editor a.cfg-link {
+	color: var(--cfg-accent);
+	margin-left: 10px;
+	font-size: 11px;
+}
+
+/* sections and fields */
+
+html.config-editor .sect {
+	background: rgba(27, 32, 48, 0.55);
+	border: 1px solid rgba(42, 49, 68, 0.85);
+	border-radius: 12px;
+	padding: 12px 10px;
+	display: flex;
+	flex-direction: column;
+	gap: 14px;
+}
+
+html.config-editor .sect .st {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 8px;
+}
+
+html.config-editor .sect h3 {
+	margin: 0;
+	font-size: 14px;
+	font-weight: 700;
+	color: #d6dbeb;
+}
+
+html.config-editor h3[title],
+html.config-editor label[title] {
+	cursor: help;
+}
+
+html.config-editor .row {
+	display: grid;
+	grid-template-columns: 1fr;
+	row-gap: 14px;
+	column-gap: 24px;
+}
+
+@media (min-width: 560px) {
+	html.config-editor .row.two {
+		grid-template-columns: 1fr 1fr;
+	}
+
+	html.config-editor .row.three {
+		grid-template-columns: 1fr 1fr 1fr;
+	}
+}
+
+html.config-editor .field {
+	display: flex;
+	flex-direction: column;
+	gap: 6px;
+	min-width: 0;
+}
+
+html.config-editor .field label {
+	font-size: 12px;
+	color: var(--cfg-muted);
+}
+
+html.config-editor .field label .k {
+	color: #d6dbeb;
+}
+
+html.config-editor .field input[type="text"],
+html.config-editor .field input[type="number"],
+html.config-editor .field select {
+	background: rgba(15, 17, 21, 0.55);
+	border: 1px solid rgba(42, 49, 68, 0.95);
+	color: var(--cfg-fg);
+	border-radius: 8px;
+	padding: 7px 9px;
+	outline: none;
+	min-width: 0;
+	font-family: var(--cfg-mono);
+}
+
+html.config-editor .field input:focus,
+html.config-editor .field select:focus {
+	border-color: var(--cfg-accent);
+}
+
+html.config-editor .field input:disabled {
+	opacity: 0.5;
+}
+
+html.config-editor .field input::placeholder {
+	color: rgba(170, 178, 197, 0.45);
+}
+
+html.config-editor .field input[type="checkbox"] {
+	align-self: flex-start;
+}
+
+html.config-editor .inline {
+	display: flex;
+	gap: 10px;
+	align-items: center;
+	flex-wrap: wrap;
+}
+
+html.config-editor .inline > input[type="text"] {
+	flex: 1 1 auto;
+}
+
+html.config-editor .hint {
+	font-size: 12px;
+	color: var(--cfg-muted);
+}
+
+/* buttons */
+
+html.config-editor .btn,
+html.config-editor .smallbtn {
+	border: 1px solid var(--cfg-border);
+	color: var(--cfg-fg);
+	cursor: pointer;
+}
+
+html.config-editor .btn {
+	background: linear-gradient(180deg, #222941 0%, #1a1f31 100%);
+	border-radius: 8px;
+	padding: 7px 14px;
+}
+
+html.config-editor .btn.primary {
+	background: linear-gradient(180deg, #2b67ff 0%, #2456d8 100%);
+	border-color: #2c63ee;
+}
+
+html.config-editor .btn:disabled {
+	opacity: 0.45;
+	cursor: default;
+}
+
+html.config-editor .smallbtn {
+	background: rgba(15, 17, 21, 0.55);
+	border-radius: 8px;
+	padding: 5px 10px;
+}
+
+html.config-editor .smallbtn.danger {
+	border-color: #5a2c33;
+	color: #ffd7dc;
+}
+
+html.config-editor .btn:hover:not(:disabled),
+html.config-editor .smallbtn:hover {
+	border-color: #3a4460;
+}
+
+/* Save buttons stand out only when there is something to save. */
+html.config-editor:not(.config-editor-dirty) #cfg-save,
+html.config-editor:not(.config-editor-dirty) #cfg-save-restart {
+	opacity: 0.6;
+}

@@ -819,7 +819,7 @@ pub fn load_web_config(identifier: &String) -> Result<Option<WebServerConfig>, S
     }))
 }
 
-fn normalize_editor_repos_dir(repos_dir: &str) -> Result<String, String> {
+pub(crate) fn normalize_editor_repos_dir(repos_dir: &str) -> Result<String, String> {
     let mut normalized = repos_dir.to_string();
 
     if normalized.starts_with("~") {
