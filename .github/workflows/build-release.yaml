@@ -79,3 +79,24 @@ jobs:
           releaseDraft: true
           prerelease: false
           args: ${{ matrix.args }}
+
+      - name: package msix
+        if: matrix.platform == 'windows-latest'
+        env:
+          TAG: ${{ github.ref_name }}
+        shell: pwsh
+        run: ./.github/msix/package-msix.ps1
+
+      - name: upload msix to draft release
+        if: matrix.platform == 'windows-latest'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        shell: pwsh
+        run: |
+          $files = Get-ChildItem "src-tauri/target/release/bundle/msix/*.msix"
+          if (-not $files) {
+            throw "no .msix produced"
+          }
+          # tauri-action names the release tag mclocks-v<version>, not the pushed v<version> tag.
+          $releaseTag = "mclocks-${{ github.ref_name }}"
+          gh release upload $releaseTag @($files.FullName) --clobber
