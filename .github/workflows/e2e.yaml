@@ -51,9 +51,8 @@ jobs:
           path: mclocks-e2e
 
       - name: Setup pnpm
+        # Version comes from package.json's packageManager field.
         uses: pnpm/action-setup@v4
-        with:
-          version: 10.26.0
 
       - name: Setup Node.js
         uses: actions/setup-node@v4
