@@ -87,7 +87,7 @@ jobs:
           $maxWait = 30
           for ($i = 0; $i -lt $maxWait; $i++) {
             try {
-              $null = Invoke-WebRequest -Uri "http://localhost:1420" -TimeoutSec 1 -ErrorAction Stop
+              $null = Invoke-WebRequest -Uri "http://localhost:1430" -TimeoutSec 1 -ErrorAction Stop
               Write-Host "App is ready"
               break
             } catch {
@@ -115,7 +115,7 @@ jobs:
           trap cleanup EXIT
           echo "Waiting for app to start..."
           for i in {1..30}; do
-            if curl -sf "http://localhost:1420" >/dev/null; then
+            if curl -sf "http://localhost:1430" >/dev/null; then
               echo "App is ready"
               break
             fi
