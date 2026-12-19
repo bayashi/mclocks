@@ -5,7 +5,7 @@
 import { invoke } from '@tauri-apps/api/core';
 import { getCurrentWindow } from '@tauri-apps/api/window';
 import { ask } from '@tauri-apps/plugin-dialog';
-import { openPath, openUrl } from '@tauri-apps/plugin-opener';
+import { openUrl } from '@tauri-apps/plugin-opener';
 
 // Defaults that mclocks applies when a key is missing (see src-tauri/src/config.rs).
 // Shown as placeholders, and used for checkboxes; a missing key is never written
@@ -572,12 +572,15 @@ const updateDirtyState = () => {
 	const dirty = isDirty();
 	document.documentElement.classList.toggle('config-editor-dirty', dirty);
 	if (dirty) setStatus('');
+	const closeBtn = document.getElementById('cfg-close');
+	if (closeBtn) closeBtn.textContent = dirty ? 'Discard' : 'Close';
 };
 
 const setStatus = (text, kind) => {
 	const s = document.getElementById('cfg-status');
 	if (!s) return;
 	s.textContent = text;
+	s.title = text;
 	s.className = `cfg-status${kind ? ` ${kind}` : ''}`;
 };
 
@@ -624,13 +627,8 @@ export async function configEditorEntry(mainElement) {
 	mainElement.appendChild(el('div', { class: 'cfg-shell' }, [
 		el('div', { class: 'cfg-form', id: 'cfg-form' }),
 		el('footer', { class: 'cfg-footer' }, [
-			el('p', { class: 'cfg-note' }, [
-				'Saving rewrites config.json: comments in it are not kept, and the previous file is saved as config.json.bak.',
-			]),
-			el('div', { class: 'cfg-status', id: 'cfg-status', role: 'status' }),
 			el('div', { class: 'cfg-actions' }, [
-				el('button', { type: 'button', class: 'smallbtn', id: 'cfg-open-file', text: 'Open config.json' }),
-				el('span', { class: 'cfg-spacer' }),
+				el('div', { class: 'cfg-status', id: 'cfg-status', role: 'status' }),
 				el('button', { type: 'button', class: 'btn', id: 'cfg-close', text: 'Close' }),
 				el('button', { type: 'button', class: 'btn', id: 'cfg-save', text: 'Save' }),
 				el('button', { type: 'button', class: 'btn primary', id: 'cfg-save-restart', text: 'Save and restart' }),
@@ -652,13 +650,6 @@ export async function configEditorEntry(mainElement) {
 	document.getElementById('cfg-close').addEventListener('click', () => {
 		win.close();
 	});
-	document.getElementById('cfg-open-file').addEventListener('click', async () => {
-		try {
-			await openPath(await invoke('get_config_path'));
-		} catch (error) {
-			setStatus(`Failed to open config.json: ${error}`, 'error');
-		}
-	});
 
 	await win.onCloseRequested(async (event) => {
 		if (!isDirty()) return;
@@ -670,7 +661,7 @@ export async function configEditorEntry(mainElement) {
 		await loadIntoForm();
 	} catch (error) {
 		formRoot.textContent = '';
-		setStatus(`Failed to load config.json: ${error}. Fix it in your editor with "Open config.json".`, 'error');
+		setStatus(`Failed to load config.json: ${error}.`, 'error');
 		for (const id of ['cfg-save', 'cfg-save-restart']) {
 			document.getElementById(id).disabled = true;
 		}

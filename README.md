@@ -78,7 +78,7 @@ The `config.json` file should be located in the following directories:
 
 <!-- * Linux: `/home/{USER}/.config/com.bayashi.mclocks/` -->
 
-When you start `mclocks`, then press `Ctrl + o` to open the config window. Edit the settings in the form, then press `Save and restart` to write them to `config.json` and apply them. Saving rewrites `config.json` without its comments, and keeps the previous file as `config.json.bak`. To edit the file itself, press `Open config.json` in the window.
+When you start `mclocks`, then press `Ctrl + o` to open the config window. Edit the settings in the form, then press `Save and restart` to write them to `config.json` and apply them. Saving rewrites `config.json` without its comments, and keeps the previous file as `config.json.bak`.
 
 You can also use the online `config.json` generator: https://bayashi.github.io/mclocks/mclocks-config-generator/
 
