@@ -24,12 +24,12 @@ export const config = {
             args: [
                 '--disable-web-security',
                 '--disable-features=IsolateOrigins,site-per-process',
-                '--unsafely-treat-insecure-origin-as-secure=http://localhost:1420'
+                '--unsafely-treat-insecure-origin-as-secure=http://localhost:1430'
             ],
             prefs: {
                 'profile.default_content_setting_values.clipboard': 0,
                 'profile.content_settings.exceptions.clipboard': {
-                    'http://localhost:1420,*': {
+                    'http://localhost:1430,*': {
                         'last_modified': '13317004800000000',
                         'setting': 1
                     },
@@ -37,7 +37,7 @@ export const config = {
                         'last_modified': '13317004800000000',
                         'setting': 1
                     },
-                    'http://127.0.0.1:1420,*': {
+                    'http://127.0.0.1:1430,*': {
                         'last_modified': '13317004800000000',
                         'setting': 1
                     }
@@ -50,7 +50,7 @@ export const config = {
     // Test Configurations
     // ===================
     //
-    baseUrl: 'http://localhost:1420',
+    baseUrl: 'http://localhost:1430',
     logLevel: 'info',
     framework: 'mocha',
     reporters: ['spec'],
@@ -67,7 +67,7 @@ export const config = {
     onPrepare: async function (config, capabilities) {
         // Check if the application is running
         // Note: You need to start the app with `pnpm tauri dev` before running tests
-        console.log('Make sure mclocks is running on http://localhost:1420')
+        console.log('Make sure mclocks is running on http://localhost:1430')
         console.log('For WDIO (Vite + Chrome): pnpm dev:e2e')
         console.log('For the real app: pnpm tauri dev')
     },

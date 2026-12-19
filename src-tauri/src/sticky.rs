@@ -186,7 +186,7 @@ fn spawn_sticky_window(app: AppHandle, label: String, forefront: bool) {
         let app_for_main = app.clone();
         let label_for_build = label.clone();
         let url = if is_dev {
-            Url::parse("http://localhost:1420/").map(WebviewUrl::External)
+            Url::parse("http://localhost:1430/").map(WebviewUrl::External)
         } else {
             Ok(WebviewUrl::App("index.html".into()))
         };

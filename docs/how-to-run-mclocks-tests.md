@@ -80,7 +80,7 @@ Local runs still use your local mclocks-e2e checkout (sibling / `./mclocks-e2e` 
    pnpm tauri dev
    ```
 
-3. Verify that the application is running at `http://localhost:1420`.
+3. Verify that the application is running at `http://localhost:1430`.
 
 ### Running Tests
 
