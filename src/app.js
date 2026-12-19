@@ -9,6 +9,7 @@ import { stickyEntry } from './sticky/sticky.js';
 import { cbhistPanelEntry } from './cbhist/cbhist.js';
 import { calendarPanelEntry } from './calendar/calendar.js';
 import { todoPanelEntry } from './todo/todo.js';
+import { configEditorEntry } from './config_editor/config_editor.js';
 
 // Application entry point
 window.addEventListener("DOMContentLoaded", async () => {
@@ -27,6 +28,10 @@ window.addEventListener("DOMContentLoaded", async () => {
   }
 
   if (await handleTodoPanel(mainElement)) {
+    return;
+  }
+
+  if (await handleConfigEditor(mainElement)) {
     return;
   }
 
@@ -96,6 +101,25 @@ const handleTodoPanel = async (mainElement) => {
   }
 
   await todoPanelEntry(mainElement);
+
+  return true;
+};
+
+const handleConfigEditor = async (mainElement) => {
+  let windowLabel = null;
+  try {
+    windowLabel = getCurrentWindow().label;
+  } catch {
+    // windowLabel stays null
+  }
+
+  if (windowLabel !== 'config') {
+    return false;
+  }
+
+  document.documentElement.classList.add('config-editor');
+
+  await configEditorEntry(mainElement);
 
   return true;
 };

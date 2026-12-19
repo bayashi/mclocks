@@ -2,6 +2,7 @@ mod about_env;
 mod calendar;
 mod cbhist;
 mod config;
+mod config_editor;
 mod sticky;
 mod todo;
 mod tray;
@@ -278,8 +279,11 @@ pub fn run() {
         }))
     }
 
-    let mut ws = tauri_plugin_window_state::Builder::new()
-        .with_denylist(&[cbhist::WINDOW_LABEL, calendar::WINDOW_LABEL]);
+    let mut ws = tauri_plugin_window_state::Builder::new().with_denylist(&[
+        cbhist::WINDOW_LABEL,
+        calendar::WINDOW_LABEL,
+        config_editor::WINDOW_LABEL,
+    ]);
     if IS_DEV {
         let filename = format!("{}{}", ".dev", tauri_plugin_window_state::DEFAULT_FILENAME);
         ws = tauri_plugin_window_state::Builder::with_filename(ws, filename);
@@ -296,6 +300,10 @@ pub fn run() {
     tbr.invoke_handler(tauri::generate_handler![
         load_config,
         get_config_path,
+        config_editor::config_editor_show,
+        config_editor::config_editor_load,
+        config_editor::config_editor_save,
+        config_editor::config_editor_restart,
         open_text_in_editor,
         register_temp_web_root,
         reset_temp_web_session,

@@ -1,0 +1,22 @@
+{
+  "$schema": "../gen/schemas/desktop-schema.json",
+  "identifier": "config-editor",
+  "description": "Extra permissions for the config editor window",
+  "windows": [
+    "config"
+  ],
+  "permissions": [
+    "core:window:allow-destroy",
+    {
+      "identifier": "opener:allow-open-url",
+      "allow": [
+        {
+          "url": "https://en.wikipedia.org/wiki/List_of_tz_database_time_zones"
+        },
+        {
+          "url": "https://momentjs.com/docs/*"
+        }
+      ]
+    }
+  ]
+}

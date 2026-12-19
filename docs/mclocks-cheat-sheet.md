@@ -16,7 +16,7 @@ Quick reference for keyboard shortcuts, the full `config.json` shape (with defau
 
 | Shortcut | Description |
 |----------|-------------|
-| `Ctrl + o` | Open `config.json` file in editor |
+| `Ctrl + o` | Open the config window to edit `config.json` |
 | `Ctrl + f` | Switch between `format` and `format2` (if `format2` is defined in `config.json`) |
 | `Ctrl + e` or `Ctrl + u` | Toggle to display Epoch time |
 
