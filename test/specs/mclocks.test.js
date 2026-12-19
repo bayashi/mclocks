@@ -35,7 +35,7 @@ describe('mclocks Application Launch Test', () => {
                 console.log('CDP not available, skipping programmatic permission grant');
                 console.log('Clipboard permissions should be handled via Chrome prefs');
             } else {
-                const origins = ['http://localhost:1420', 'http://localhost:*', 'http://127.0.0.1:1420'];
+                const origins = ['http://localhost:1430', 'http://localhost:*', 'http://127.0.0.1:1430'];
                 for (const origin of origins) {
                     try {
                         // Try grantPermissions
@@ -90,7 +90,7 @@ describe('mclocks Application Launch Test', () => {
 
     it('should launch the application and wait for it to be ready', async () => {
         // Connect to the application URL
-        console.log('Connecting to http://localhost:1420...')
+        console.log('Connecting to http://localhost:1430...')
 
         // Wait for the page to load
         console.log('Waiting for page to load...')
@@ -194,7 +194,7 @@ describe('mclocks Application Launch Test', () => {
 
     it('should render clocks and verify they are updating', async () => {
         // Connect to the application URL
-        console.log('Connecting to http://localhost:1420...')
+        console.log('Connecting to http://localhost:1430...')
 
         // Wait for the application to initialize
         const mainElement = await $('#mclocks')
@@ -283,7 +283,7 @@ describe('mclocks Application Launch Test', () => {
 
     it('should render multiple clocks with UTC, JST visible and Epoch hidden', async () => {
         // Connect to the application URL
-        console.log('Connecting to http://localhost:1420...')
+        console.log('Connecting to http://localhost:1430...')
 
         // Wait for the application to initialize
         const mainElement = await $('#mclocks')
@@ -391,7 +391,7 @@ describe('mclocks Application Launch Test', () => {
 
     it('should toggle Epoch time display with Ctrl+e and verify it updates', async () => {
         // Connect to the application URL
-        console.log('Connecting to http://localhost:1420...')
+        console.log('Connecting to http://localhost:1430...')
 
         // Wait for the application to initialize
         const mainElement = await $('#mclocks')
@@ -494,7 +494,7 @@ describe('mclocks Application Launch Test', () => {
 
     it('should toggle Epoch time display with Ctrl+u and verify it updates', async () => {
         // Connect to the application URL
-        console.log('Connecting to http://localhost:1420...')
+        console.log('Connecting to http://localhost:1430...')
 
         // Wait for the application to initialize
         const mainElement = await $('#mclocks')
@@ -597,7 +597,7 @@ describe('mclocks Application Launch Test', () => {
 
     it('should start 1-minute timer with Ctrl+1 and verify it updates', async () => {
         // Connect to the application URL
-        console.log('Connecting to http://localhost:1420...')
+        console.log('Connecting to http://localhost:1430...')
 
         // Wait for the application to initialize
         const mainElement = await $('#mclocks')
@@ -707,7 +707,7 @@ describe('mclocks Application Launch Test', () => {
 
     it('should pause timer with Ctrl+p', async () => {
         // Connect to the application URL
-        console.log('Connecting to http://localhost:1420...')
+        console.log('Connecting to http://localhost:1430...')
 
         // Wait for the application to initialize
         const mainElement = await $('#mclocks')
@@ -836,7 +836,7 @@ describe('mclocks Application Launch Test', () => {
 
     it('should remove timer with Ctrl+0 and Ctrl+Alt+0', async () => {
         // Connect to the application URL
-        console.log('Connecting to http://localhost:1420...')
+        console.log('Connecting to http://localhost:1430...')
 
         // Wait for the application to initialize
         const mainElement = await $('#mclocks')
@@ -973,7 +973,7 @@ describe('mclocks Application Launch Test', () => {
 
     it('should start 90-minute timer with Ctrl+Alt+9 and verify it updates', async () => {
         // Connect to the application URL
-        console.log('Connecting to http://localhost:1420...')
+        console.log('Connecting to http://localhost:1430...')
 
         // Wait for the application to initialize
         const mainElement = await $('#mclocks')
@@ -1085,7 +1085,7 @@ describe('mclocks Application Launch Test', () => {
 
     it('should switch format with Ctrl+f when format2 is defined', async () => {
         // Connect to the application URL
-        console.log('Connecting to http://localhost:1420...')
+        console.log('Connecting to http://localhost:1430...')
 
         // Wait for the application to initialize
         const mainElement = await $('#mclocks')
@@ -1194,7 +1194,7 @@ describe('mclocks Application Launch Test', () => {
 
     it('should copy displayed content to clipboard with Ctrl+c', async () => {
         // Connect to the application URL
-        console.log('Connecting to http://localhost:1420...')
+        console.log('Connecting to http://localhost:1430...')
 
         // Wait for the application to initialize
         const mainElement = await $('#mclocks')
@@ -1353,7 +1353,7 @@ describe('mclocks Application Launch Test', () => {
 
     it('should convert datetime string from clipboard with Ctrl+v and open result in editor', async () => {
         // Connect to the application URL
-        console.log('Connecting to http://localhost:1420...')
+        console.log('Connecting to http://localhost:1430...')
 
         // Wait for the application to initialize
         const mainElement = await $('#mclocks')
@@ -1595,7 +1595,7 @@ describe('mclocks Application Launch Test', () => {
 
     it('should convert epoch time from clipboard with Ctrl+v and open result in editor', async () => {
         // Connect to the application URL
-        console.log('Connecting to http://localhost:1420...')
+        console.log('Connecting to http://localhost:1430...')
 
         // Wait for the application to initialize
         const mainElement = await $('#mclocks')

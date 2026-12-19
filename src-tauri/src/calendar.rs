@@ -13,7 +13,7 @@ const DEFAULT_HEIGHT: f64 = 220.0;
 
 fn build_panel_url() -> WebviewUrl {
     if IS_DEV {
-        return Url::parse("http://localhost:1420/")
+        return Url::parse("http://localhost:1430/")
             .map(WebviewUrl::External)
             .unwrap_or_else(|_| WebviewUrl::App("index.html".into()));
     }

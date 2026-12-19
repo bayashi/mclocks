@@ -257,7 +257,7 @@ pub fn spawn_cbhist_watcher<R: Runtime>(app: AppHandle<R>, store: Arc<CbhistStor
 
 fn build_panel_url() -> WebviewUrl {
     if tauri::is_dev() {
-        return Url::parse("http://localhost:1420/")
+        return Url::parse("http://localhost:1430/")
             .map(WebviewUrl::External)
             .unwrap_or_else(|_| WebviewUrl::App("index.html".into()));
     }
