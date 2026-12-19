@@ -4,6 +4,7 @@ use tauri::{AppHandle, Manager, Runtime};
 
 use crate::calendar;
 use crate::cbhist;
+use crate::config_editor;
 use crate::todo;
 #[cfg(any(target_os = "windows", target_os = "macos"))]
 use tauri_plugin_clipboard_manager::ClipboardExt;
@@ -14,6 +15,7 @@ use tauri_plugin_dialog::{DialogExt, MessageDialogButtons, MessageDialogKind};
 const MENU_ID_CBHIST: &str = "menu.tray.cbhist";
 const MENU_ID_CALENDAR: &str = "menu.tray.calendar";
 const MENU_ID_TODO: &str = "menu.tray.todo";
+const MENU_ID_EDIT_CONFIG: &str = "menu.tray.edit_config";
 const MENU_ID_TRAY_TOGGLE_MAIN: &str = "menu.tray.toggle_main";
 const MENU_ID_RESET_TEMP_DND_SESSION: &str = "menu.web.reset_temp_dnd_session";
 const MENU_ID_TRAY_QUIT: &str = "menu.tray.quit";
@@ -73,6 +75,8 @@ pub fn setup_tray_menu<R: Runtime>(
     let calendar_item =
         MenuItem::with_id(app, MENU_ID_CALENDAR, "Show calendar", true, None::<&str>)?;
     let todo_item = MenuItem::with_id(app, MENU_ID_TODO, "Show TODO", true, None::<&str>)?;
+    let edit_config_item =
+        MenuItem::with_id(app, MENU_ID_EDIT_CONFIG, "Edit config", true, None::<&str>)?;
     #[cfg(any(target_os = "windows", target_os = "macos"))]
     let about_item =
         MenuItem::with_id(app, MENU_ID_TRAY_ABOUT, "About mclocks", true, None::<&str>)?;
@@ -88,6 +92,7 @@ pub fn setup_tray_menu<R: Runtime>(
                 &cbhist_item,
                 &calendar_item,
                 &todo_item,
+                &edit_config_item,
                 &about_item,
                 &quit_item,
             ],
@@ -100,6 +105,7 @@ pub fn setup_tray_menu<R: Runtime>(
                 &reset_temp_session_item,
                 &calendar_item,
                 &todo_item,
+                &edit_config_item,
                 &about_item,
                 &quit_item,
             ],
@@ -117,6 +123,7 @@ pub fn setup_tray_menu<R: Runtime>(
                 &cbhist_item,
                 &calendar_item,
                 &todo_item,
+                &edit_config_item,
                 &quit_item,
             ],
         )?
@@ -128,6 +135,7 @@ pub fn setup_tray_menu<R: Runtime>(
                 &reset_temp_session_item,
                 &calendar_item,
                 &todo_item,
+                &edit_config_item,
                 &quit_item,
             ],
         )?
@@ -161,6 +169,10 @@ pub fn setup_tray_menu<R: Runtime>(
             }
             if menu_id == MENU_ID_TODO {
                 todo::show_todo_panel(&app);
+                return;
+            }
+            if menu_id == MENU_ID_EDIT_CONFIG {
+                config_editor::show_config_editor(&app);
                 return;
             }
             #[cfg(any(target_os = "windows", target_os = "macos"))]

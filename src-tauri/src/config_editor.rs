@@ -35,15 +35,14 @@ fn reveal_config_editor<R: Runtime>(app: &AppHandle<R>) {
     let _ = w.set_focus();
 }
 
-#[tauri::command]
-pub fn config_editor_show(app: AppHandle) -> Result<(), String> {
+pub fn show_config_editor<R: Runtime>(app: &AppHandle<R>) {
     if app.get_webview_window(WINDOW_LABEL).is_some() {
-        reveal_config_editor(&app);
-        return Ok(());
+        reveal_config_editor(app);
+        return;
     }
 
     // Build from a worker thread via run_on_main_thread, as sticky and TODO do:
-    // calling build() while this command waits on the main thread deadlocks.
+    // calling build() while the invoke or tray handler waits on the main thread deadlocks.
     let url = build_panel_url();
     let app_h = app.clone();
     std::thread::spawn(move || {
@@ -70,6 +69,11 @@ pub fn config_editor_show(app: AppHandle) -> Result<(), String> {
             let _ = win.set_focus();
         });
     });
+}
+
+#[tauri::command]
+pub fn config_editor_show(app: AppHandle) -> Result<(), String> {
+    show_config_editor(&app);
     Ok(())
 }
 
