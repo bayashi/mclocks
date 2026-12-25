@@ -4,12 +4,12 @@ updates:
 
 - package-ecosystem: "github-actions"
   open-pull-requests-limit: 10
-  directory: "/.github"
+  directory: "/"
   schedule:
     interval: "monthly"
   cooldown:
     default-days: 15
-  target-branch: "update-lib"
+  target-branch: "main"
 
 - package-ecosystem: "npm"
   open-pull-requests-limit: 30
@@ -18,7 +18,7 @@ updates:
     interval: "monthly"
   cooldown:
     default-days: 15
-  target-branch: "update-lib"
+  target-branch: "main"
 
 - package-ecosystem: "cargo"
   open-pull-requests-limit: 20
@@ -27,4 +27,4 @@ updates:
     interval: "monthly"
   cooldown:
     default-days: 15
-  target-branch: "update-lib"
+  target-branch: "main"
