@@ -90,17 +90,15 @@ describe('Sticky Note - Forefront button behavior', () => {
 		}, configForefront, persistedForefront);
 
 		// Dynamically import stickyEntry and render sticky UI
-		const error = await browser.executeAsync((done) => {
-			(async () => {
-				try {
-					const mod = await import('/src/sticky/sticky.js');
-					const mainElement = document.querySelector('#mclocks');
-					await mod.stickyEntry(mainElement);
-					done(null);
-				} catch (e) {
-					done('stickyEntry failed: ' + e.message);
-				}
-			})();
+		const error = await browser.execute(async () => {
+			try {
+				const mod = await import('/src/sticky/sticky.js');
+				const mainElement = document.querySelector('#mclocks');
+				await mod.stickyEntry(mainElement);
+				return null;
+			} catch (e) {
+				return 'stickyEntry failed: ' + e.message;
+			}
 		});
 		if (error) {
 			throw new Error(error);

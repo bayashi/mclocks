@@ -68,17 +68,15 @@ describe('Clipboard history panel (cbhist) smoke', () => {
 			listRows
 		);
 
-		const error = await browser.executeAsync((done) => {
-			(async () => {
-				try {
-					const mod = await import('/src/cbhist/cbhist.js');
-					const mainElement = document.querySelector('#mclocks');
-					await mod.cbhistPanelEntry(mainElement);
-					done(null);
-				} catch (e) {
-					done(e.message);
-				}
-			})();
+		const error = await browser.execute(async () => {
+			try {
+				const mod = await import('/src/cbhist/cbhist.js');
+				const mainElement = document.querySelector('#mclocks');
+				await mod.cbhistPanelEntry(mainElement);
+				return null;
+			} catch (e) {
+				return e.message;
+			}
 		});
 		if (error) {
 			throw new Error(error);

@@ -186,8 +186,13 @@ describe('mclocks Application Launch Test', () => {
 
         // Verify that clock elements exist (e.g., mclk-0)
         console.log('Waiting for clock elements...')
-        const clockElement = await $('[id^="mclk-"]')
-        await clockElement.waitForExist({ timeout: 10000 })
+        await browser.waitUntil(
+            async () => (await $$('[id^="mclk-"]')).length > 0,
+            {
+                timeout: 10000,
+                timeoutMsg: 'Clock elements were not found'
+            }
+        )
 
         console.log('mclocks application is ready and initialized')
     })
