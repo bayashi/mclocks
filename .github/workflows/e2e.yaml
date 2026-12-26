@@ -39,10 +39,10 @@ jobs:
       pull-requests: read
     steps:
       - name: Checkout mclocks
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
 
       - name: Checkout mclocks-e2e
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
         with:
           repository: bayashi/mclocks-e2e
           # Pin to a commit so mclocks E2E does not float with mclocks-e2e main tip.
