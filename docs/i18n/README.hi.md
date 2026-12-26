@@ -57,8 +57,6 @@ macOS के लिए, आप इंस्टॉल करने के लि�
 
 जब आप `mclocks` शुरू करें, तो अपनी `config.json` फ़ाइल को संपादित करने के लिए `Ctrl + o` दबाएँ।
 
-ऑनलाइन `config.json` जनरेटर: https://bayashi.github.io/mclocks/mclocks-config-generator/
-
 ### घड़ी के लिए config.json उदाहरण
 
 `config.json` फ़ाइल को नीचे दिखाए अनुसार JSON प्रारूप में लिखा जाना चाहिए (JSONC समर्थित)।
