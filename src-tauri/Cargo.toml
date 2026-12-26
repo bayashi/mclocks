@@ -11,7 +11,7 @@ name = "mclocks_lib"
 crate-type = ["staticlib", "cdylib", "rlib"]
 
 [dev-dependencies]
-tauri = { version = "2.11.1", features = [
+tauri = { version = "2.12.7", features = [
     "devtools",
 ] }
 tempfile = "3"
@@ -19,10 +19,10 @@ reqwest = { version = "0.13", features = ["blocking", "json"] }
 
 [build-dependencies]
 chrono = { version = "0.4", default-features = false, features = ["clock", "std"] }
-tauri-build = { version = "2.5.6", features = [] }
+tauri-build = { version = "2.7.6", features = [] }
 
 [dependencies]
-tauri = { version = "2.11.1", features = ["macos-private-api", "image-png", "tray-icon"] }
+tauri = { version = "2.12.7", features = ["macos-private-api", "image-png", "tray-icon"] }
 tao = { version = "0.34.8", default-features = false, features = ["rwh_06"] }
 serde = { version = "1", features = [
     "derive",
@@ -31,14 +31,14 @@ serde_json = { version = "1", features = ["preserve_order"] }
 serde_yaml = "0.9"
 toml = "0.9"
 directories = "6.0.0"
-tauri-plugin-os = "2.3.2"
-tauri-plugin-notification = "2.3.3"
-tauri-plugin-clipboard-manager = "2.3.2"
-tauri-plugin-dialog = "2.6.0"
+tauri-plugin-os = "2.4.0"
+tauri-plugin-notification = "2.4.0"
+tauri-plugin-clipboard-manager = "2.3.3"
+tauri-plugin-dialog = "2.7.3"
 tauri-plugin-opener = "2.5.3"
 
-tauri-plugin-single-instance = "2.4.0"
-tauri-plugin-window-state = "2.4.1"
+tauri-plugin-single-instance = "2.4.5"
+tauri-plugin-window-state = "2.5.0"
 tiny_http = "0.12"
 encoding_rs = "0.8"
 urlencoding = "2.1"
