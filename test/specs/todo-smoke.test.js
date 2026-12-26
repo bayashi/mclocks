@@ -100,17 +100,15 @@ describe('TODO panel smoke', () => {
 			persistPayload,
 		);
 
-		const error = await browser.executeAsync((done) => {
-			(async () => {
-				try {
-					const mod = await import('/src/todo/todo.js');
-					const mainElement = document.querySelector('#mclocks');
-					await mod.todoPanelEntry(mainElement);
-					done(null);
-				} catch (e) {
-					done(e.message);
-				}
-			})();
+		const error = await browser.execute(async () => {
+			try {
+				const mod = await import('/src/todo/todo.js');
+				const mainElement = document.querySelector('#mclocks');
+				await mod.todoPanelEntry(mainElement);
+				return null;
+			} catch (e) {
+				return e.message;
+			}
 		});
 		if (error) {
 			throw new Error(error);

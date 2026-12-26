@@ -47,17 +47,15 @@ describe('Calendar panel smoke', () => {
 			};
 		}, CALENDAR_LOAD_CONFIG);
 
-		const error = await browser.executeAsync((done) => {
-			(async () => {
-				try {
-					const mod = await import('/src/calendar/calendar.js');
-					const mainElement = document.querySelector('#mclocks');
-					await mod.calendarPanelEntry(mainElement);
-					done(null);
-				} catch (e) {
-					done(e.message);
-				}
-			})();
+		const error = await browser.execute(async () => {
+			try {
+				const mod = await import('/src/calendar/calendar.js');
+				const mainElement = document.querySelector('#mclocks');
+				await mod.calendarPanelEntry(mainElement);
+				return null;
+			} catch (e) {
+				return e.message;
+			}
 		});
 		if (error) {
 			throw new Error(error);
