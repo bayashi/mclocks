@@ -69,7 +69,7 @@ For macOS, you can get `.dmg` file to install.
 
 ## ⚙️ config.json
 
-The `config.json` file allows you to configure the clocks according to your preferences.
+When you start `mclocks`, then press `Ctrl + o` to open the config window. Edit the settings in the form, then press `Save and restart` to write them to `config.json` and apply them. Saving rewrites `config.json` without its comments, and keeps the previous file as `config.json.bak`.
 
 The `config.json` file should be located in the following directories:
 
@@ -78,26 +78,7 @@ The `config.json` file should be located in the following directories:
 
 <!-- * Linux: `/home/{USER}/.config/com.bayashi.mclocks/` -->
 
-When you start `mclocks`, then press `Ctrl + o` to open the config window. Edit the settings in the form, then press `Save and restart` to write them to `config.json` and apply them. Saving rewrites `config.json` without its comments, and keeps the previous file as `config.json.bak`.
-
-### Example config.json for the clock
-
-The `config.json` file should be formatted as JSON (JSONC-supported), as shown below.
-
-    {
-      "clocks": [
-        { "name": "UTC", "timezone": "UTC" }
-      ],
-      "format": "MM-DD ddd HH:mm",
-      "locale": "en",
-      "color": "#fff",
-      "font": "Courier, monospace",
-      "size": 14,
-      "margin": "1.65em",
-      "forefront": false
-    }
-
-The sections below explain the fields you can set in config.json.
+The sections below explain the fields you can set in config.json by `Ctrl + o`.
 
 #### clocks
 
