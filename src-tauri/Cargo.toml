@@ -23,7 +23,7 @@ tauri-build = { version = "2.7.6", features = [] }
 
 [dependencies]
 tauri = { version = "2.12.7", features = ["macos-private-api", "image-png", "tray-icon"] }
-tao = { version = "0.34.8", default-features = false, features = ["rwh_06"] }
+tao = { version = "0.37.3", default-features = false, features = ["rwh_06"] }
 serde = { version = "1", features = [
     "derive",
 ] }
