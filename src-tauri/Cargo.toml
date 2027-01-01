@@ -45,7 +45,7 @@ urlencoding = "2.1"
 chardetng = "0.1.17"
 rand = "=0.9.3"
 uuid = { version = "1", features = ["v4"] }
-base64 = "0.22"
+base64 = "0.23"
 tempfile = "3"
 chrono = { version = "0.4", default-features = false, features = ["clock", "std"] }
 pulldown-cmark = "0.13.1"
